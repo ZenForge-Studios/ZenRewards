@@ -56,6 +56,8 @@ public class ItemBuilder {
 
         // 3. Intentar aplicar la textura (el adaptador decidirá si es posible)
         String texture = section.getString("head-texture-value");
+        if (texture == null) texture = section.getString("skull-owner");
+        if (texture == null) texture = section.getString("texture");
         versionAdapter.applyTexture(meta, texture);
 
         // 4. Aplicar la metadata final al item

@@ -1,0 +1,67 @@
+# Discord Webhooks Configuration for ZenRewards
+# Put your Discord Webhook URL in config.yml under "discord-webhook-url"
+
+enabled: false
+webhook-url: "https://discord.com/api/webhooks/your-webhook-url"
+
+embeds:
+  streak-milestone:
+    title: "[Streak] Milestone Reached!"
+    description: "Player **%player%** has achieved a daily streak of **%streak%** days!"
+    color: "#FF4500" # Orange-Red hex
+    thumbnail: "https://minotar.net/helm/%player%/100.png"
+    fields:
+      - name: "Player"
+        value: "%player%"
+        inline: true
+      - name: "Current Streak"
+        value: "%streak% Days"
+        inline: true
+    footer:
+      text: "ZenRewards system"
+      icon-url: ""
+
+  reward-claim:
+    title: "[Reward] Reward Claimed!"
+    description: "Player **%player%** claimed the reward **%reward%**!"
+    color: "#32CD32" # Lime-Green hex
+    thumbnail: "https://minotar.net/helm/%player%/100.png"
+    fields:
+      - name: "Player"
+        value: "%player%"
+        inline: true
+      - name: "Reward"
+        value: "%reward%"
+        inline: true
+    footer:
+      text: "ZenRewards system"
+
+  playtime-milestone:
+    title: "[Playtime] Milestone Unlocked!"
+    description: "Player **%player%** has unlocked the playtime milestone for **%time%**!"
+    color: "#1E90FF" # Dodger-Blue hex
+    thumbnail: "https://minotar.net/helm/%player%/100.png"
+    fields:
+      - name: "Player"
+        value: "%player%"
+        inline: true
+      - name: "Playtime Completed"
+        value: "%time%"
+        inline: true
+    footer:
+      text: "ZenRewards system"
+
+  referral-claim:
+    title: "[Referral] New Referral Registered!"
+    description: "Player **%player%** has set **%referrer%** as their inviter!"
+    color: "#DA70D6" # Orchid hex
+    thumbnail: "https://minotar.net/helm/%player%/100.png"
+    fields:
+      - name: "Invited Player"
+        value: "%player%"
+        inline: true
+      - name: "Referrer / Inviter"
+        value: "%referrer%"
+        inline: true
+    footer:
+      text: "ZenRewards system"

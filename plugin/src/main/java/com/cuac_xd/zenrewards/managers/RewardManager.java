@@ -28,11 +28,12 @@ public class RewardManager {
         plugin.getConfigManager().getRewardsConfig().getConfigurationSection("rewards").getKeys(false).forEach(rewardId -> {
             String path = "rewards." + rewardId;
             String type = plugin.getConfigManager().getRewardsConfig().getString(path + ".type");
+            String name = plugin.getConfigManager().getRewardsConfig().getString(path + ".display_item.name", rewardId);
             long cooldown = TimeUtils.parseTime(plugin.getConfigManager().getRewardsConfig().getString(path + ".cooldown", "0"));
             String permission = plugin.getConfigManager().getRewardsConfig().getString(path + ".permission", "");
             List<String> commands = plugin.getConfigManager().getRewardsConfig().getStringList(path + ".commands");
             List<String> messages = plugin.getConfigManager().getRewardsConfig().getStringList(path + ".messages");
-            rewards.put(rewardId, new Reward(rewardId, type, cooldown, permission, commands, messages));
+            rewards.put(rewardId, new Reward(rewardId, name, type, cooldown, permission, commands, messages));
         });
         plugin.getLogger().info("Loaded " + rewards.size() + " rewards.");
     }
@@ -82,7 +83,12 @@ public class RewardManager {
             plugin.getPlayerDataManager().getPlayerData(player.getUniqueId()).setCooldown(reward.getId(), -1L);
         }
 
-        plugin.getConfigManager().playSound(player, "success");
+        plugin.getEffectsManager().playClaimEffects(player, reward.getName());
+
+        java.util.Map<String, String> placeholders = new java.util.HashMap<>();
+        placeholders.put("%player%", player.getName());
+        placeholders.put("%reward%", org.bukkit.ChatColor.stripColor(ChatUtils.colorize(reward.getName())));
+        plugin.getDiscordWebhookManager().sendEventWebhook("reward-claim", placeholders);
     }
 
     public boolean isClaimable(Player player, Reward reward) {

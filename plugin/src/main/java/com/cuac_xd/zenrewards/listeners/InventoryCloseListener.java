@@ -19,10 +19,13 @@ public class InventoryCloseListener implements Listener {
     public void onInventoryClose(InventoryCloseEvent event) {
         if (event.getPlayer() instanceof Player) {
             Player player = (Player) event.getPlayer();
-            String menuTitle = ChatUtils.colorize(plugin.getConfigManager().getMenuConfig().getString("title"));
-
-            // Si el inventario que se cierra es el nuestro, cancelamos la tarea.
-            if (event.getView().getTitle().equals(menuTitle)) {
+            org.bukkit.inventory.InventoryHolder holder = event.getInventory().getHolder();
+            if (holder instanceof com.cuac_xd.zenrewards.inventories.MenuHolders.RewardsMenuHolder
+                    || holder instanceof com.cuac_xd.zenrewards.inventories.MenuHolders.StreakMenuHolder
+                    || holder instanceof com.cuac_xd.zenrewards.inventories.MenuHolders.PlaytimeMenuHolder
+                    || holder instanceof com.cuac_xd.zenrewards.inventories.MenuHolders.ReferralMenuHolder
+                    || holder instanceof com.cuac_xd.zenrewards.inventories.MenuHolders.CalendarMenuHolder
+                    || holder instanceof com.cuac_xd.zenrewards.inventories.MenuHolders.DailyGiftsMenuHolder) {
                 plugin.getMenuManager().cancelUpdateTask(player);
             }
         }

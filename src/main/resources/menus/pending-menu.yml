@@ -1,0 +1,40 @@
+title: "&8Pending Offline Rewards"
+rows: 4
+filler_item:
+  material: "BLACK_STAINED_GLASS_PANE"
+  name: " "
+  lore: []
+
+reward_slots:
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+
+item:
+  material: "CHEST"
+  name: "&a&l{title}"
+  lore:
+    - "&7Claim your pending offline reward."
+    - ""
+    - "&e▶ Click to claim!"
+
+other_items:
+  back_button:
+    slot: 31
+    material: "BARRIER"
+    name: "&c&lGo Back"
+    lore:
+      - "&7Return to main menu."
+    commands:
+      - "[player] rewards"

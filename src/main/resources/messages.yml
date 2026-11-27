@@ -1,0 +1,149 @@
+# --- ZenRewards System Messages ---
+# Support for custom coloring using '&' color codes.
+
+# Prefix for all messages
+prefix: "&e&lZenRewards &8» &r"
+
+# Texts for the %status% variable in the menu
+reward-status:
+  available: "&aClaimable"
+  cooldown: "&eCooldown"
+  claimed: "&aClaimed"
+  no_permission: "&cLocked"
+
+# Texts for variables used in menus (e.g. %player_notify_status%)
+menu-variables:
+  status-enabled: "&aActivated"
+  status-disabled: "&cDisabled"
+
+placeholder-outputs:
+  ready: "&aReady"
+  claimed: "&cClaimed"
+  invalid_reward: "&cInvalid Reward"
+
+
+# System messages
+no-permission: "%prefix%&cYou don't have permission to execute this command."
+player-only-command: "&cThis command can only be executed by a player."
+reload-success: "%prefix%&aZenRewards configuration has been reloaded!"
+player-not-found: "%prefix%&cPlayer not found."
+reward-reset: "%prefix%&aYou have reset the reward '&e{reward}&a' for {player}."
+all-rewards-reset: "%prefix%&aYou have reset all rewards for {player}."
+reward-not-found: "%prefix%&cThe reward '{reward}' does not exist."
+autoclaim-summary: "%prefix%&aYou have automatically claimed &e{count} &arewards."
+
+# Messages for option buttons
+notifications-on: "%prefix%&aYou have enabled reward notifications."
+notifications-off: "%prefix%&cYou have disabled reward notifications."
+autoclaim-on: "%prefix%&aYou have enabled auto-claim for rewards."
+autoclaim-off: "%prefix%&cYou have disabled auto-claim for rewards."
+
+# Message when joining the server
+join-notification: "%prefix%&eYou have rewards &a%zenrewards_claimable_count% &eavailable to claim! Use &a/rewards&e."
+
+# Claim messages
+reward-no-permission: "%prefix%&cYou don't have permission to claim this reward."
+reward-on-cooldown: "%prefix%&cThis reward is still on cooldown."
+reward-unique-claimed: "%prefix%&cYou have already claimed this unique reward."
+
+# Playtime and Feature Toggles messages
+feature-disabled: "%prefix%&cThis feature is currently disabled by the server administrator."
+playtime-claimed: "%prefix%&aYou have claimed the playtime reward for &e{time}&a!"
+playtime-not-enough: "%prefix%&cYou do not have enough playtime to claim this reward. You need &e{time}&c."
+playtime-already-claimed: "%prefix%&cYou have already claimed this playtime reward."
+
+# Calendars and Referrals messages
+calendar-claimed: "%prefix%&aYou have claimed the reward for &eDay {day}&a from the &e{calendar}&a calendar!"
+calendar-locked: "%prefix%&cThis day is locked. You can only claim it on &e{date}&c."
+calendar-already-claimed: "%prefix%&cYou have already claimed this calendar day."
+calendar-not-found: "%prefix%&cCalendar '{calendar}' not found."
+referral-claimed: "%prefix%&aYou have successfully used the code of &e{player}&a as your referrer!"
+referral-claimed-both: "%prefix%&aYou referred &e{player}&a! Both of you received rewards."
+referral-invalid-self: "%prefix%&cYou cannot use your own referral code!"
+referral-already-claimed: "%prefix%&cYou have already entered a referrer."
+referral-not-found: "%prefix%&cThat player has never played on this server before."
+referral-code-created: "%prefix%&aYour referral code has been created: &e&l{code}"
+referral-code-deleted: "%prefix%&cYour referral code has been deleted."
+referral-code-already-exists: "%prefix%&cYou already have a referral code: &e{code}"
+referral-code-no-code: "%prefix%&cYou don't have a referral code yet. Use &e/referral create&c."
+referral-code-not-found: "%prefix%&cThe referral code '&e{code}&c' does not exist."
+referral-code-info: "%prefix%&eYour referral code: &a&l{code} &7| &eTotal invites: &a{count}"
+referral-no-permission-create: "%prefix%&cYou don't have permission to create a referral code."
+referral-milestone-claimed: "%prefix%&aYou have successfully claimed the &e{count} Invites milestone reward&a!"
+referral-milestone-already: "%prefix%&cYou have already claimed this milestone reward."
+referral-milestone-not-enough: "%prefix%&cYou need &e{needed} invites&c to claim this reward. Current: &e{current}&c."
+referrals-help-header: "&6--- Referrals Help ---"
+referrals-help-create: "&e/referral create &7- Create your referral code."
+referrals-help-claim: "&e/referral claim <code> &7- Use a referral code."
+referrals-help-delete: "&e/referral delete &7- Delete your referral code."
+referrals-help-info: "&e/referral info &7- View your referral code and stats."
+referrals-help-gui: "&e/referral gui &7- Open invitations milestones GUI."
+
+# Help messages for admin commands
+admin-help-header: "&6--- ZenRewards Admin Commands ---"
+admin-help-reload: "&e/zr reload &7- Reloads the configuration files."
+admin-help-reset: "&e/zr reset <player> <id|all> &7- Resets rewards."
+admin-help-migrate: "&e/zr migrate <sqlite|mysql> &7- Migrates database."
+admin-help-streakpause: "&e/zr streakpause <on|off|toggle|status> &7- Pauses the connection streak globally."
+admin-usage-reset: "%prefix%&cUsage: /zr reset <player> <reward_id|all>"
+admin-usage-streakpause: "%prefix%&cUsage: /zr streakpause <on|off|toggle|status>"
+
+streak-pause-enabled: "%prefix%&aThe connection streak has been paused. Login days will not be lost during this period."
+streak-pause-disabled: "%prefix%&cThe connection streak has been resumed."
+streak-pause-status-on: "%prefix%&eThe connection streak is currently &apaused&e."
+streak-pause-status-off: "%prefix%&eThe connection streak is currently &aactive&e."
+streak-pause-already-on: "%prefix%&eThe connection streak is already paused."
+streak-pause-already-off: "%prefix%&eThe connection streak is already active."
+
+# Pending Offline Rewards
+pending-offline-notification: "%prefix%&eYou have &a{count} &epending offline rewards! Use &a/rewards pending &eto claim them."
+pending-claimed: "%prefix%&aClaimed pending reward: &e{reward}"
+pending-gui-title: "&8Pending Rewards"
+pending-item-name: "&a&l{title}"
+pending-item-lore:
+  - "&7Claim your pending offline reward."
+  - ""
+  - "&e▶ Click to claim!"
+pending-back-name: "&c&lGo Back"
+pending-back-lore:
+  - "&7Return to main menu."
+
+# Daily Gifts
+dailygifts-all-claimed: "%prefix%&cYou have claimed all gifts! Next cycle starts in &e{time}"
+dailygifts-cooldown: "%prefix%&cYou must wait &e{time} &cto claim the next gift."
+dailygifts-error: "%prefix%&cGift configuration error."
+
+# Command Console & Error messages
+calendar-player-offline: "%prefix%&cPlayer must be online to claim a calendar reward."
+calendar-console-claimed: "%prefix%&aClaimed Day {day} of {calendar} for player {player}."
+calendar-invalid-day: "%prefix%&cInvalid day number: {day}"
+calendar-console-usage: "%prefix%&cConsole Usage: /calendar claim <player> <calendar> <day>"
+calendar-usage: "%prefix%&cUsage: /calendar <name>"
+
+playtime-player-offline: "%prefix%&cPlayer must be online to claim a playtime reward."
+playtime-console-claimed: "%prefix%&aClaimed playtime milestone '{milestone}' for player {player}."
+playtime-console-usage: "%prefix%&cConsole Usage: /playtime claim <player> <milestone>"
+
+streak-player-offline: "%prefix%&cPlayer must be online to claim a streak reward."
+streak-no-reward: "%prefix%&cNo streak reward configured for day {day}."
+streak-console-claimed: "%prefix%&aClaimed Day {day} Streak reward for player {player}."
+streak-not-eligible: "%prefix%&cPlayer is not eligible for Day {day} Streak reward."
+streak-invalid-day: "%prefix%&cInvalid day number: {day}"
+streak-console-usage: "%prefix%&cConsole Usage: /streak claim <player> <day>"
+streak-claim-default: "%prefix%&aRecompensa de racha reclamada!"
+
+referral-delete-console-usage: "%prefix%&cConsole usage: /referral delete <player>"
+referral-deleted-admin: "%prefix%&aReferral code deleted for player {player}."
+referral-claim-usage: "%prefix%&cUsage: /referral claim <code>"
+referral-claim-console-usage: "%prefix%&cConsole usage: /referral claim <referred_player> <code>"
+referral-claim-player-offline: "%prefix%&cPlayer '{player}' must be online to register their referral."
+referral-claim-admin-success: "%prefix%&aSuccessfully registered referral for {player} with code {code}."
+referral-code-generate-error: "%prefix%&cCould not generate a unique code. Please try again."
+
+admin-migrate-usage: "%prefix%&cUsage: /zr migrate <sqlite|mysql>"
+admin-migrate-invalid-type: "%prefix%&cInvalid target database type: {type}"
+admin-migrate-same-type: "%prefix%&cDatabase is already running on {type}. Cannot migrate to same type."
+admin-migrate-starting: "%prefix%&aInitiating database migration from &e{from} &ato &e{to}&a..."
+admin-migrate-success: "%prefix%&a&l✔ SUCCESS! &aDatabase migration completed successfully."
+admin-migrate-note: "%prefix%&eNote: Update 'type' in your config.yml to '{type}' and reload or restart to apply."
+admin-migrate-error: "%prefix%&c&l✖ ERROR! &cDatabase migration failed. Check console."

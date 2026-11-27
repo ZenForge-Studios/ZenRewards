@@ -34,16 +34,25 @@ public class PlayerDataManager {
     }
 
     public PlayerData loadPlayerData(UUID uuid) {
+        // Try loading from database first
+        PlayerData dbData = plugin.getDatabaseManager().loadPlayerData(uuid);
+
+        if (dbData != null) {
+            return dbData;
+        }
+
+        // Database returned null (first time), check for legacy YAML migration
         File playerFile = new File(dataFolder, uuid.toString() + ".yml");
-        PlayerData data = new PlayerData(uuid);
+        final PlayerData data = new PlayerData(uuid);
 
         if (playerFile.exists()) {
+            plugin.getLogger().info("Migrating data from YAML to database for user: " + uuid);
             FileConfiguration config = YamlConfiguration.loadConfiguration(playerFile);
             data.setLastStreakClaimedDay(config.getInt("data.last-streak-claimed", 0));
             data.setNotificationsEnabled(config.getBoolean("settings.notifications", true));
             data.setAutoClaimEnabled(config.getBoolean("settings.auto-claim", false));
 
-            // Datos de racha
+            // Streak data
             data.setConnectionStreak(config.getInt("data.streak", 0));
             data.setLastLogin(config.getLong("data.last-login", 0));
 
@@ -55,8 +64,25 @@ public class PlayerDataManager {
                     }
                 });
             }
+
+            // Save immediately to the database to complete migration
+            plugin.getDatabaseManager().savePlayerData(data);
+
+            // Delete legacy YAML file as requested
+            try {
+                if (playerFile.delete()) {
+                    plugin.getLogger().info("Legacy YAML file deleted for migrated user: " + uuid);
+                } else {
+                    plugin.getLogger().warning("Could not delete legacy YAML file for: " + uuid);
+                }
+            } catch (Exception e) {
+                plugin.getLogger().log(Level.WARNING, "Error deleting legacy YAML file for: " + uuid, e);
+            }
+        } else {
+            // New player with no prior legacy data, save their baseline to DB
+            plugin.getDatabaseManager().savePlayerData(data);
         }
-        // computeIfAbsent se encargará de ponerlo en el mapa de forma segura.
+
         return data;
     }
 
@@ -64,36 +90,39 @@ public class PlayerDataManager {
         PlayerData data = playerDataMap.get(uuid);
         if (data == null) return;
 
-        File playerFile = new File(dataFolder, uuid.toString() + ".yml");
-        FileConfiguration config = new YamlConfiguration();
+        // Calculate and accumulate playtime for this session up to now
+        long now = System.currentTimeMillis();
+        long sessionTime = now - data.getSessionJoinTime();
+        data.setAccumulatedPlaytime(data.getAccumulatedPlaytime() + sessionTime);
+        data.setSessionJoinTime(now); // reset session join time to now
 
-        config.set("settings.notifications", data.hasNotificationsEnabled());
-        config.set("settings.auto-claim", data.hasAutoClaimEnabled());
-
-        // Datos de racha
-        config.set("data.last-streak-claimed", data.getLastStreakClaimedDay());
-        config.set("data.streak", data.getConnectionStreak());
-        config.set("data.last-login", data.getLastLogin());
-
-        data.getRewardCooldowns().forEach((rewardId, cooldownEnd) -> {
-            if (cooldownEnd > System.currentTimeMillis() || cooldownEnd == -1L) {
-                config.set("cooldowns." + rewardId, cooldownEnd);
-            }
-        });
-
-        try {
-            config.save(playerFile);
-        } catch (IOException e) {
-            plugin.getLogger().log(Level.SEVERE, "Could not save player data for " + uuid, e);
-        }
+        plugin.getDatabaseManager().savePlayerData(data);
     }
 
     public void playerLeft(Player player) {
-        savePlayerData(player.getUniqueId());
-        playerDataMap.remove(player.getUniqueId());
+        unloadPlayerData(player.getUniqueId());
+    }
+
+    public void unloadPlayerData(UUID uuid) {
+        savePlayerData(uuid);
+        playerDataMap.remove(uuid);
     }
 
     public void saveAllPlayerData() {
         playerDataMap.keySet().forEach(this::savePlayerData);
+    }
+
+    public void shiftAllLastLogin(long deltaMillis) {
+        if (deltaMillis <= 0L) {
+            return;
+        }
+
+        playerDataMap.values().forEach(data -> {
+            if (data.getLastLogin() > 0L) {
+                data.setLastLogin(data.getLastLogin() + deltaMillis);
+            }
+        });
+
+        plugin.getDatabaseManager().shiftAllLastLogin(deltaMillis);
     }
 }

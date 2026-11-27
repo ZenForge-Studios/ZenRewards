@@ -1,9 +1,8 @@
 package com.cuac_xd.zenrewards.adapters;
 
-import com.cryptomorin.xseries.XMaterial;
+import com.cuac_xd.zenrewards.api.MaterialResolver;
 import com.cuac_xd.zenrewards.api.VersionAdapter;
 import org.bukkit.Bukkit;
-import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.SkullMeta;
@@ -13,27 +12,13 @@ import org.bukkit.profile.PlayerTextures;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
-import java.util.Optional;
 import java.util.UUID;
 
 public class ModernAdapter implements VersionAdapter {
 
     @Override
     public ItemStack createItemStack(String material, byte data) {
-        Optional<XMaterial> xMaterialOptional = XMaterial.matchXMaterial(material);
-
-        if (!material.contains(":") && data != 0) {
-            xMaterialOptional = XMaterial.matchXMaterial(material + ":" + data);
-        }
-
-        if (xMaterialOptional.isPresent()) {
-            ItemStack item = xMaterialOptional.get().parseItem();
-            if (item != null) {
-                return item;
-            }
-        }
-
-        return new ItemStack(Material.STONE);
+        return MaterialResolver.createItemStack(material, data);
     }
 
     @Override

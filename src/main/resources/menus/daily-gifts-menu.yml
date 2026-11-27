@@ -1,0 +1,101 @@
+# --- ZenRewards Daily Gifts Menu Configuration ---
+
+# GUI Inventory Title
+title: "&8Daily Gifts Progression"
+
+# Inventory Rows (between 1 and 6)
+rows: 6
+
+# Filler item for empty slots
+filler_item:
+  material: STAINED_GLASS_PANE:15 # 1.8 black stained glass pane
+  name: " "
+  lore: []
+
+# Slot numbers where sequential gifts are displayed.
+# If players add more than 12 gifts to daily-gifts.yml, they can append slots here, and the GUI will adapt dynamically!
+reward_slots:
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+
+# Item configurations based on sequential claim status
+gift_item:
+  claimable:
+    material: SKULL_ITEM:3
+    name: "{display_name} &7(&aClaimable&7)"
+    lore:
+      - "&7You are eligible to claim this gift!"
+      - ""
+      - "&7Status: &a&lREADY"
+      - ""
+      - "&e▶ Click to claim!"
+  claimed:
+    material: SKULL_ITEM:3
+    name: "{display_name} &7(&8Claimed&7)"
+    lore:
+      - "&7You have already claimed this gift."
+      - ""
+      - "&7Status: &8&lCLAIMED"
+  cooldown:
+    material: BARRIER
+    name: "{display_name} &7(&eCooldown&7)"
+    lore:
+      - "&7You must wait before claiming this gift."
+      - ""
+      - "&7Status: &e&lCOOLDOWN"
+      - "&7Time Remaining: &f%cooldown%"
+  locked:
+    material: SKULL_ITEM:3
+    name: "{display_name} &7(&cLocked&7)"
+    lore:
+      - "&7You must claim previous gifts first"
+      - "&7to unlock this reward."
+      - ""
+      - "&7Status: &c&lLOCKED"
+
+# Definition of other items in the menu (progress clock, decorations, etc.)
+other_items:
+  progress_clock:
+    slot: 49
+    material: WATCH
+    name: "&e&lClaiming Progress &7(%progress%)"
+    lore:
+      - "&7Keep claiming daily gifts to progress"
+      - "&7through the 12-day reward cycle!"
+      - ""
+      - "&eCycle Progress:"
+      - " &8• &7Gifts Claimed: &a%gifts_claimed% &7/ &e%total_gifts%"
+      - " &8• &7Cycle Status: &fRunning"
+      - ""
+      - "&eNext Cooldown / Reset:"
+      - " &8• &f%cooldown%"
+      - ""
+      - "&7Once all 12 gifts are claimed, a"
+      - "&724-hour cycle reset cooldown starts,"
+      - "&7and then you can start over from Gift 1!"
+
+  back_button:
+    slot: 45
+    material: BARRIER
+    name: "&c&lGo Back"
+    lore:
+      - "&7Return to the main rewards menu."
+    commands:
+      - "[player] rewards"

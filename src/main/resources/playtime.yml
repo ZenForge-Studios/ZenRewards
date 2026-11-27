@@ -1,0 +1,45 @@
+# --- Playtime Rewards Configuration ---
+# Configure rewards based on accumulated playtime milestones.
+# Placeholders: %player% (Player name), %time% (Milestone time string like "30m").
+
+# List of playtime milestones and rewards.
+# Time string format supports 's' (seconds), 'm' (minutes), 'h' (hours), 'd' (days).
+rewards:
+  "30m":
+    commands:
+      - "eco give %player% 250"
+    display:
+      name: "&e30 Minutes Reward"
+      lore:
+        - "&7Granted for playing 30 minutes!"
+        - "&6+250 Coins"
+  "1h":
+    commands:
+      - "eco give %player% 500"
+      - "give %player% iron_ingot 5"
+    display:
+      name: "&a1 Hour Reward"
+      lore:
+        - "&7Granted for playing 1 hour!"
+        - "&6+500 Coins"
+        - "&f+5 Iron Ingots"
+  "5h":
+    commands:
+      - "eco give %player% 2500"
+      - "crate give %player% common 2"
+    display:
+      name: "&b5 Hours Reward"
+      lore:
+        - "&7Granted for playing 5 hours!"
+        - "&6+2500 Coins"
+        - "&e+2 Common Keys"
+  "24h":
+    commands:
+      - "eco give %player% 10000"
+      - "crate give %player% rare 1"
+    display:
+      name: "&d24 Hours Master Reward"
+      lore:
+        - "&7A full day of active playtime!"
+        - "&6+10000 Coins"
+        - "&b+1 Rare Key"

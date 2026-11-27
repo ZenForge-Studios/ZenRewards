@@ -1,0 +1,72 @@
+# --- Referrals Milestones Menu Configuration ---
+title: "&8Referral Milestones"
+rows: 4
+
+# Slots where milestones will be displayed. Must match the amount of milestones in referrals.yml in order.
+# Here we define slots for 3 milestones: 3, 5, 10.
+reward_slots:
+  - 11
+  - 13
+  - 15
+
+# Filler item for empty slots
+filler_item:
+  material: STAINED_GLASS_PANE:15
+  name: " "
+
+# Appearance of milestone reward items.
+# Available placeholders: {count}, {reward_name}, {reward_lore}, {player_invites}
+reward_item:
+  # When the player has reached the invites milestone and can claim it
+  claimable:
+    material: STAINED_GLASS_PANE:4 # Yellow
+    name: "&e{count} Invites Reward! &a(Click to claim)"
+    lore:
+      - "&7You have successfully invited &e{player_invites} &7players!"
+      - ""
+      - "{reward_lore}"
+  # When the player has already claimed this milestone
+  claimed:
+    material: STAINED_GLASS_PANE:5 # Lime
+    name: "&a{count} Invites - Claimed"
+    lore:
+      - "&7You have already claimed this milestone."
+      - ""
+      - "{reward_lore}"
+  # When the player hasn't invited enough players yet
+  locked:
+    material: STAINED_GLASS_PANE:14 # Red
+    name: "&c{count} Invites - Locked"
+    lore:
+      - "&7Keep inviting friends to unlock!"
+      - "&7Your Invites: &e{player_invites}&7/&e{count}"
+      - ""
+      - "{reward_lore}"
+  # Unconfigured fallback
+  unconfigured:
+    material: BARRIER
+    name: "&c{count} Invites"
+    lore:
+      - "&7No milestone reward configured"
+      - "&7for this slot."
+
+# Decorative or functional items
+other_items:
+  stats_display:
+    slot: 4
+    material: PAPER
+    name: "&e&lYour Referral Stats"
+    lore:
+      - "&7Total Successful Invites: &e{player_invites}"
+      - "&7Who Invited You: &e{referrer_name}"
+      - ""
+      - "&fInvite friends by telling them to run:"
+      - "&e/referral claim %player%"
+  close_button:
+    slot: 31
+    material: BARRIER
+    name: "&c&lClose"
+    lore:
+      - "&7Click to exit."
+    commands:
+      - "[close]"

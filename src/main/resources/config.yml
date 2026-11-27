@@ -1,0 +1,59 @@
+# General configuration of ZenRewards
+
+# Toggle modules on or off dynamically.
+# If a feature is false, its commands and listeners will be disabled.
+modules:
+  rewards: true
+  streak: true
+  playtime: true
+  calendars: true
+  referrals: true
+  daily_gifts: true
+
+# Streak maintenance protection.
+# When enabled, the connection streak timer ignores the paused time so players do not lose progress during maintenance.
+streak:
+  pause:
+    enabled: false
+    started_at: 0
+    total_paused_millis: 0
+
+# Note: Prefix, system messages, reward statuses, menu variables, and placeholder outputs
+# are now fully configured in the messages.yml file.
+
+
+# Claim visual and sound effects
+effects:
+  title:
+    enabled: true
+    title: "&a&lREWARD CLAIMED!"
+    subtitle: "&e%reward%"
+    fade-in: 10
+    stay: 40
+    fade-out: 10
+  actionbar:
+    enabled: true
+    message: "&a&l✔ &7Claimed reward: &e&l%reward%"
+  firework:
+    enabled: true
+  particles:
+    enabled: true
+
+# Plugin sounds
+sounds:
+  success: "LEVEL_UP:1.0:1.2"
+  fail: "VILLAGER_NO:1.0:1.0"
+  open: "CHEST_OPEN:1.0:1.0"
+  notify: "ORB_PICKUP:1.0:1.5"
+
+# Database Configuration
+database:
+  type: "sqlite" # Options: sqlite, mysql
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "zenrewards"
+    username: "root"
+    password: ""
+    ssl: false
+

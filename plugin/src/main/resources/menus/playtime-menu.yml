@@ -1,0 +1,67 @@
+# --- Playtime Menu Configuration ---
+title: "&8Playtime Rewards"
+rows: 4
+
+# Slots where the playtime milestones will be displayed. Must match the amount of rewards in playtime.yml in order.
+reward_slots:
+  - 10
+  - 12
+  - 14
+  - 16
+
+# Filler item for empty slots
+filler_item:
+  material: STAINED_GLASS_PANE:15
+  name: " "
+
+# Appearance of the playtime reward items.
+# Available placeholders: {time}, {reward_name}, {reward_lore}, {player_playtime}
+reward_item:
+  claimable:
+    material: STAINED_GLASS_PANE:4 # Yellow
+    name: "&e{time} Playtime Reward! &a(Click to claim)"
+    lore:
+      - "&7You have played enough time!"
+      - ""
+      - "{reward_lore}"
+  claimed:
+    material: STAINED_GLASS_PANE:5 # Lime
+    name: "&a{time} Playtime - Claimed"
+    lore:
+      - "&7You have already claimed this reward."
+      - ""
+      - "{reward_lore}"
+  locked:
+    material: STAINED_GLASS_PANE:14 # Red
+    name: "&c{time} Playtime - Locked"
+    lore:
+      - "&7Keep playing to unlock this reward."
+      - "&7Your Playtime: &e{player_playtime}"
+      - ""
+      - "{reward_lore}"
+  unconfigured:
+    material: BARRIER
+    name: "&c{time} Playtime"
+    lore:
+      - "&7No reward configured"
+      - "&7for this milestone."
+
+# Decorative or functional items
+other_items:
+  close_button:
+    slot: 31
+    material: BARRIER
+    name: "&c&lClose"
+    lore:
+      - "&7Click to exit."
+    commands:
+      - "[close]"
+
+  back_button:
+    slot: 30
+    material: ARROW
+    name: "&e&lBack to Main Menu"
+    lore:
+      - "&7Return to main rewards."
+    commands:
+      - "[player] rewards"

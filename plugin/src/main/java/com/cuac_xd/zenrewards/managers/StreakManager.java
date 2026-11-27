@@ -67,4 +67,45 @@ public class StreakManager {
     public FileConfiguration getStreaksConfig() {
         return streaksConfig;
     }
+
+    public boolean isStreakPaused() {
+        return plugin.getConfigManager().getMainConfig().getBoolean("streak.pause.enabled", false);
+    }
+
+    public long getPausedDurationMillis() {
+        long startedAt = plugin.getConfigManager().getMainConfig().getLong("streak.pause.started_at", 0L);
+        if (!isStreakPaused() || startedAt <= 0L) {
+            return 0L;
+        }
+        return Math.max(0L, System.currentTimeMillis() - startedAt);
+    }
+
+    public void setStreakPaused(boolean paused) {
+        boolean currentlyPaused = isStreakPaused();
+
+        if (paused == currentlyPaused) {
+            return;
+        }
+
+        if (paused) {
+            plugin.getConfigManager().setMainConfigValue("streak.pause.enabled", true);
+            plugin.getConfigManager().setMainConfigValue("streak.pause.started_at", System.currentTimeMillis());
+            plugin.getConfigManager().setMainConfigValue("streak.pause.total_paused_millis", 0L);
+            return;
+        }
+
+        long startedAt = plugin.getConfigManager().getMainConfig().getLong("streak.pause.started_at", 0L);
+        long pausedMillis = 0L;
+        if (startedAt > 0L) {
+            pausedMillis = Math.max(0L, System.currentTimeMillis() - startedAt);
+        }
+
+        if (pausedMillis > 0L) {
+            plugin.getPlayerDataManager().shiftAllLastLogin(pausedMillis);
+        }
+
+        plugin.getConfigManager().setMainConfigValue("streak.pause.enabled", false);
+        plugin.getConfigManager().setMainConfigValue("streak.pause.started_at", 0L);
+        plugin.getConfigManager().setMainConfigValue("streak.pause.total_paused_millis", 0L);
+    }
 }

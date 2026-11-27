@@ -1,7 +1,7 @@
 name: ZenRewards
-version: ${project.version}
+version: 2.0.0
 main: com.cuac_xd.zenrewards.ZenRewards
-author: cuac_xd & Santy02
+author: cuac_xd
 api-version: 1.13
 
 commands:
@@ -17,6 +17,22 @@ commands:
     description: Opens the connection streak menu.
     usage: /streak
     aliases: [racha]
+  playtime:
+    description: Opens the playtime milestones rewards menu.
+    usage: /playtime
+    aliases: [tiempodejuego]
+  calendar:
+    description: Opens a specific themed holiday/event calendar.
+    usage: /calendar <name>
+    aliases: [calendario]
+  referral:
+    description: Access the referral systems.
+    usage: /referral <create|claim|delete|gui|info>
+    aliases: [referido, referidos, refer, invites]
+  dailygifts:
+    description: Access the daily gifts system.
+    usage: /dailygifts <claim>
+    aliases: [gifts, regalos]
 
 permissions:
   zenrewards.admin:
@@ -24,4 +40,7 @@ permissions:
     default: op
   zenrewards.use:
     description: Allows the user to open the /rewards menu.
+    default: true
+  zenrewards.referral.create:
+    description: Allows a player to create a referral code.
     default: true

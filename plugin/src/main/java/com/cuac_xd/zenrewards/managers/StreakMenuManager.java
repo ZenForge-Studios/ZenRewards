@@ -27,10 +27,10 @@ public class StreakMenuManager {
         loadMenuConfig();
     }
 
-    private void loadMenuConfig() {
-        File menuFile = new File(plugin.getDataFolder(), "streak-menu.yml");
+    public void loadMenuConfig() {
+        File menuFile = new File(plugin.getDataFolder(), "menus/streak-menu.yml");
         if (!menuFile.exists()) {
-            plugin.saveResource("streak-menu.yml", false);
+            plugin.saveResource("menus/streak-menu.yml", false);
         }
         this.streakMenuConfig = plugin.getConfigManager().loadYamlWithUTF8(menuFile);
     }
@@ -38,13 +38,22 @@ public class StreakMenuManager {
     public void openStreakMenu(Player player) {
         String title = ChatUtils.colorize(streakMenuConfig.getString("title"));
         int rows = streakMenuConfig.getInt("rows");
-        Inventory inv = Bukkit.createInventory(null, rows * 9, title);
+        com.cuac_xd.zenrewards.inventories.MenuHolders.StreakMenuHolder holder = new com.cuac_xd.zenrewards.inventories.MenuHolders.StreakMenuHolder();
+        Inventory inv = Bukkit.createInventory(holder, rows * 9, title);
+        holder.setInventory(inv);
 
+        populateInventory(player, inv);
+
+        player.openInventory(inv);
+        plugin.getMenuManager().startUpdateTask(player);
+    }
+
+    public void populateInventory(Player player, Inventory inv) {
         PlayerData data = plugin.getPlayerDataManager().getPlayerData(player.getUniqueId());
+        boolean streakPaused = plugin.getStreakManager().isStreakPaused();
 
         // 1. Rellenar el fondo del inventario
         if (streakMenuConfig.isConfigurationSection("filler_item")) {
-            // CORREGIDO: Usaba un nombre de variable incorrecto
             ItemStack filler = new ItemBuilder(streakMenuConfig.getConfigurationSection("filler_item")).build();
             for (int i = 0; i < inv.getSize(); i++) {
                 inv.setItem(i, filler);
@@ -82,7 +91,6 @@ public class StreakMenuManager {
                 List<String> finalLore = new ArrayList<>();
                 for (String line : meta.getLore()) {
                     if (line.contains("{reward_lore}") && reward != null) {
-                        // CORREGIDO: Llamamos a getDisplayConfig() en lugar de getDisplay()
                         List<String> rewardLore = reward.getDisplayConfig().getStringList("lore");
                         for (String rewardLine : rewardLore) {
                             finalLore.add(ChatUtils.colorize(rewardLine));
@@ -98,6 +106,32 @@ public class StreakMenuManager {
             inv.setItem(slot, item);
         }
 
+        if (streakPaused && streakMenuConfig.isConfigurationSection("pause_notice")) {
+            ConfigurationSection pauseNoticeConfig = streakMenuConfig.getConfigurationSection("pause_notice");
+            ItemStack pauseNotice = new ItemBuilder(pauseNoticeConfig).build();
+            ItemMeta pauseMeta = pauseNotice.getItemMeta();
+
+            if (pauseMeta != null) {
+                if (pauseMeta.hasDisplayName()) {
+                    pauseMeta.setDisplayName(ChatUtils.colorize(pauseMeta.getDisplayName()
+                            .replace("{streak}", String.valueOf(data.getConnectionStreak()))));
+                }
+                if (pauseMeta.hasLore()) {
+                    List<String> finalLore = new ArrayList<>();
+                    for (String line : pauseMeta.getLore()) {
+                        finalLore.add(ChatUtils.colorize(line
+                                .replace("{streak}", String.valueOf(data.getConnectionStreak()))
+                                .replace("{last_login}", String.valueOf(data.getLastLogin()))));
+                    }
+                    pauseMeta.setLore(finalLore);
+                }
+                pauseNotice.setItemMeta(pauseMeta);
+            }
+
+            int slot = pauseNoticeConfig.getInt("slot", 4);
+            inv.setItem(slot, pauseNotice);
+        }
+
         // 3. Colocar otros ítems (decorativos, funcionales)
         ConfigurationSection otherItemsSection = streakMenuConfig.getConfigurationSection("other_items");
         if (otherItemsSection != null) {
@@ -108,8 +142,6 @@ public class StreakMenuManager {
                 inv.setItem(slot, item);
             }
         }
-
-        player.openInventory(inv);
     }
 
     public FileConfiguration getStreakMenuConfig() {

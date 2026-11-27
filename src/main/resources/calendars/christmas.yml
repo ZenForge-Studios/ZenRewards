@@ -1,0 +1,118 @@
+# --- Themed Holiday Calendar: Christmas Event ---
+# Multiple calendars can be loaded. This one represents the Christmas calendar.
+# Admins can open it via: /calendar christmas
+
+title: "&4&lChristmas &2&lCalendar"
+rows: 4
+
+# Whether players can claim days they missed in the past
+# If true, they can claim Day 1 on December 5. If false, Day 1 is locked forever if not claimed on Dec 1.
+allow-past-claims: false
+
+# Days of the calendar (typically 24 days of December up to Christmas Eve).
+# To make it date-specific, each day is associated with a date in yyyy-MM-dd format.
+# If current date < configured date, it's locked.
+# If current date == configured date (or > and allow-past-claims is true), it is claimable.
+days:
+  1:
+    date: "2026-12-01"
+    commands:
+      - "eco give %player% 500"
+    display:
+      name: "&aDay 1: Sweet Candy"
+      lore:
+        - "&7Merry start to the holidays!"
+        - "&6+500 Coins"
+  2:
+    date: "2026-12-02"
+    commands:
+      - "eco give %player% 750"
+    display:
+      name: "&aDay 2: Snowball"
+      lore:
+        - "&7A little frost in the air!"
+        - "&6+750 Coins"
+  3:
+    date: "2026-12-03"
+    commands:
+      - "eco give %player% 1000"
+    display:
+      name: "&aDay 3: Warm Socks"
+      lore:
+        - "&7Keeps you cozy!"
+        - "&6+1000 Coins"
+  24:
+    date: "2026-12-24"
+    commands:
+      - "eco give %player% 10000"
+      - "crate give %player% legendary 2"
+    display:
+      name: "&bDay 24: Christmas Eve Special!"
+      lore:
+        - "&dMerry Christmas to all!"
+        - "&6+10000 Coins"
+        - "&d+2 Legendary Keys"
+
+# Slots where days will be displayed in the menu GUI in order.
+# Supports 1-indexed days defined in 'days'. Let's slot them out nicely:
+# Day 1 -> slot 10, Day 2 -> slot 11, Day 3 -> slot 12, Day 24 -> slot 16
+reward_slots:
+  - 10
+  - 11
+  - 12
+  - 16
+
+# Filler item for empty slots
+filler_item:
+  material: STAINED_GLASS_PANE:15
+  name: " "
+
+# --- Menu Styles for Calendar Days ---
+# Placeholders: {day}, {date}, {reward_name}, {reward_lore}
+reward_item:
+  claimable:
+    material: STAINED_GLASS_PANE:4 # Yellow
+    name: "&e&lDay {day} Reward! &a(Click to claim)"
+    lore:
+      - "&7Today's holiday gift is ready!"
+      - ""
+      - "{reward_lore}"
+  claimed:
+    material: STAINED_GLASS_PANE:5 # Lime
+    name: "&a&lDay {day} - Claimed"
+    lore:
+      - "&7You have already claimed this gift."
+      - ""
+      - "{reward_lore}"
+  locked:
+    material: STAINED_GLASS_PANE:14 # Red
+    name: "&c&lDay {day} - Locked"
+    lore:
+      - "&7Unlocks on: &e{date}"
+      - "&7Come back on that day!"
+      - ""
+      - "{reward_lore}"
+  unconfigured:
+    material: BARRIER
+    name: "&cDay {day}"
+    lore:
+      - "&7No reward configured."
+
+other_items:
+  close_button:
+    slot: 31
+    material: BARRIER
+    name: "&c&lClose"
+    lore:
+      - "&7Click to exit."
+    commands:
+      - "[close]"
+
+  back_button:
+    slot: 30
+    material: ARROW
+    name: "&e&lBack to Main Menu"
+    lore:
+      - "&7Return to main rewards."
+    commands:
+      - "[player] rewards"

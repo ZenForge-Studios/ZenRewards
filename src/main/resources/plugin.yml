@@ -1,0 +1,51 @@
+name: ZenRewards
+version: '${version}'
+main: com.cuac_xd.zenrewards.ZenRewardsPlugin
+author: cuac_xd
+api-version: '1.21'
+depend:
+  - ZenCore
+softdepend:
+  - PlaceholderAPI
+  - Vault
+
+commands:
+  rewards:
+    description: Opens the rewards menu.
+    usage: /rewards
+    aliases: [recompensa, reward, recompensas]
+  zenrewards:
+    description: Admin commands for ZenRewards.
+    usage: /zenrewards <reload|reset|streakpause|migrate>
+    aliases: [zr]
+  streak:
+    description: Opens the connection streak menu.
+    usage: /streak
+    aliases: [racha]
+  playtime:
+    description: Opens the playtime milestones rewards menu.
+    usage: /playtime
+    aliases: [tiempodejuego]
+  calendar:
+    description: Opens a specific themed holiday/event calendar.
+    usage: /calendar <name>
+    aliases: [calendario]
+  referral:
+    description: Access the referral systems.
+    usage: /referral <create|claim|delete|gui|info>
+    aliases: [referido, referidos, refer, invites]
+  dailygifts:
+    description: Access the daily gifts system.
+    usage: /dailygifts <claim>
+    aliases: [gifts, regalos]
+
+permissions:
+  zenrewards.admin:
+    description: Access to admin commands like /zr reload and /zr reset.
+    default: op
+  zenrewards.use:
+    description: Allows the user to open the /rewards menu.
+    default: true
+  zenrewards.referral.create:
+    description: Allows a player to create a referral code.
+    default: true

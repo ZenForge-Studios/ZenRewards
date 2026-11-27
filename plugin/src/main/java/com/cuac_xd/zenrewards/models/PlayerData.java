@@ -17,6 +17,10 @@ public class PlayerData {
     // LÍNEA QUE FALTABA: Declaración de la variable
     private int lastStreakClaimedDay;
 
+    // Playtime tracking fields
+    private long accumulatedPlaytime;
+    private transient long sessionJoinTime;
+
     public PlayerData(UUID playerUUID) {
         this.playerUUID = playerUUID;
         this.rewardCooldowns = new ConcurrentHashMap<>(); // Es buena práctica mantenerlo concurrente
@@ -27,10 +31,13 @@ public class PlayerData {
         this.connectionStreak = 0;
         this.lastLogin = 0;
         this.lastStreakClaimedDay = 0; // Esta línea ahora funcionará
+        this.accumulatedPlaytime = 0;
+        this.sessionJoinTime = System.currentTimeMillis();
     }
 
     // Getters y Setters
     public UUID getPlayerUUID() { return playerUUID; }
+    public UUID getUuid() { return playerUUID; }
 
     public long getCooldown(String rewardId) {
         return rewardCooldowns.getOrDefault(rewardId, 0L);
@@ -62,4 +69,15 @@ public class PlayerData {
     // Getters y Setters para el día de racha reclamado
     public int getLastStreakClaimedDay() { return lastStreakClaimedDay; }
     public void setLastStreakClaimedDay(int lastStreakClaimedDay) { this.lastStreakClaimedDay = lastStreakClaimedDay; }
+
+    // Playtime methods
+    public long getAccumulatedPlaytime() { return accumulatedPlaytime; }
+    public void setAccumulatedPlaytime(long accumulatedPlaytime) { this.accumulatedPlaytime = accumulatedPlaytime; }
+
+    public long getSessionJoinTime() { return sessionJoinTime; }
+    public void setSessionJoinTime(long sessionJoinTime) { this.sessionJoinTime = sessionJoinTime; }
+
+    public long getTotalPlaytime() {
+        return accumulatedPlaytime + (System.currentTimeMillis() - sessionJoinTime);
+    }
 }

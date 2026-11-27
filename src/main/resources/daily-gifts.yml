@@ -1,0 +1,97 @@
+# --- ZenRewards Daily Gifts System Configuration ---
+
+# Cooldown between claiming sequential gifts
+cooldown_between_gifts: "24h"
+
+# Global cooldown cycle after claiming ALL gifts.
+# Once claimed, the player has to wait this time, and then their progression resets to 0 so they can claim Gift #1 again.
+cycle_cooldown: "24h"
+
+# List of sequential gifts. Players must claim them in order (1, 2, 3, etc.)
+# You can add as many gifts as you want! Simply add another key like 13, 14, 15, and define slot coordinates in menus/daily-gifts-menu.yml.
+gifts:
+  1:
+    display_name: "&aDaily Gift #1"
+    texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmNhYWYzYzg5N2FjMDk4MTc3OTRkOWE4Y2QyMTliMDU5YjZkODY1ZjY4NDI1OWM5Yjg5YTYyM2FmZWYifX19" # Green Gift Box
+    commands:
+      - "eco give %player% 100"
+    messages:
+      - "%prefix%&aYou have claimed Daily Gift #1! &7(+100 Coins)"
+  2:
+    display_name: "&aDaily Gift #2"
+    texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmNhYWYzYzg5N2FjMDk4MTc3OTRkOWE4Y2QyMTliMDU5YjZkODY1ZjY4NDI1OWM5Yjg5YTYyM2FmZWYifX19"
+    commands:
+      - "eco give %player% 150"
+    messages:
+      - "%prefix%&aYou have claimed Daily Gift #2! &7(+150 Coins)"
+  3:
+    display_name: "&aDaily Gift #3"
+    texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmNhYWYzYzg5N2FjMDk4MTc3OTRkOWE4Y2QyMTliMDU5YjZkODY1ZjY4NDI1OWM5Yjg5YTYyM2FmZWYifX19"
+    commands:
+      - "eco give %player% 200"
+    messages:
+      - "%prefix%&aYou have claimed Daily Gift #3! &7(+200 Coins)"
+  4:
+    display_name: "&dDaily Gift #4"
+    texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTRmZDRiM2Q5ZGRiYjNlODdiYmFlZDY4OWQzNDYxNDA1ZjQ3N2M5Mjg3OTk4ZDIyMTkyMWFjM2M4Y2UxOGYifX19" # Purple Gift Box
+    commands:
+      - "eco give %player% 250"
+    messages:
+      - "%prefix%&aYou have claimed Daily Gift #4! &7(+250 Coins)"
+  5:
+    display_name: "&dDaily Gift #5"
+    texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTRmZDRiM2Q5ZGRiYjNlODdiYmFlZDY4OWQzNDYxNDA1ZjQ3N2M5Mjg3OTk4ZDIyMTkyMWFjM2M4Y2UxOGYifX19"
+    commands:
+      - "eco give %player% 300"
+    messages:
+      - "%prefix%&aYou have claimed Daily Gift #5! &7(+300 Coins)"
+  6:
+    display_name: "&dDaily Gift #6"
+    texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTRmZDRiM2Q5ZGRiYjNlODdiYmFlZDY4OWQzNDYxNDA1ZjQ3N2M5Mjg3OTk4ZDIyMTkyMWFjM2M4Y2UxOGYifX19"
+    commands:
+      - "eco give %player% 350"
+    messages:
+      - "%prefix%&aYou have claimed Daily Gift #6! &7(+350 Coins)"
+  7:
+    display_name: "&bDaily Gift #7"
+    texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2QzZTk0MGFiMzJhNjkyMzhlNDViOWIwMmU4M2FiMzcyYTkyODg3OTc5ZTY0YTFiYWQyM2RlYjg1NTk2In19fQ==" # Blue Gift Box
+    commands:
+      - "eco give %player% 400"
+    messages:
+      - "%prefix%&aYou have claimed Daily Gift #7! &7(+400 Coins)"
+  8:
+    display_name: "&bDaily Gift #8"
+    texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2QzZTk0MGFiMzJhNjkyMzhlNDViOWIwMmU4M2FiMzcyYTkyODg3OTc5ZTY0YTFiYWQyM2RlYjg1NTk2In19fQ=="
+    commands:
+      - "eco give %player% 450"
+    messages:
+      - "%prefix%&aYou have claimed Daily Gift #8! &7(+450 Coins)"
+  9:
+    display_name: "&bDaily Gift #9"
+    texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2QzZTk0MGFiMzJhNjkyMzhlNDViOWIwMmU4M2FiMzcyYTkyODg3OTc5ZTY0YTFiYWQyM2RlYjg1NTk2In19fQ=="
+    commands:
+      - "eco give %player% 500"
+    messages:
+      - "%prefix%&aYou have claimed Daily Gift #9! &7(+500 Coins)"
+  10:
+    display_name: "&eDaily Gift #10"
+    texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWM1Y2RkOTYyZDhlM2NmOGUyYefeecgM2M2NmU1Yzg5M2FjYzAxMzcxY2QyYWNkOWEyN2M5NTNjM2Q5ZSJ9fX0=" # Yellow Gift Box
+    commands:
+      - "eco give %player% 600"
+    messages:
+      - "%prefix%&aYou have claimed Daily Gift #10! &7(+600 Coins)"
+  11:
+    display_name: "&eDaily Gift #11"
+    texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWM1Y2RkOTYyZDhlM2NmOGUyYefeecgM2M2NmU1Yzg5M2FjYzAxMzcxY2QyYWNkOWEyN2M5NTNjM2Q5ZSJ9fX0="
+    commands:
+      - "eco give %player% 700"
+    messages:
+      - "%prefix%&aYou have claimed Daily Gift #11! &7(+700 Coins)"
+  12:
+    display_name: "&6&lDaily Gift #12 &d&l[MEGA]"
+    texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWM1Y2RkOTYyZDhlM2NmOGUyYefeecgM2M2NmU1Yzg5M2FjYzAxMzcxY2QyYWNkOWEyN2M5NTNjM2Q5ZSJ9fX0="
+    commands:
+      - "eco give %player% 1000"
+      - "crate give %player% epic_key 1"
+    messages:
+      - "%prefix%&d&lMEGA CLAIM! &aYou claimed the final Daily Gift #12! &7(+1000 Coins & Epic Key)"

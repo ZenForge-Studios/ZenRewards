@@ -28,14 +28,31 @@ public class MenuManager {
     }
 
     public void openRewardsMenu(Player player) {
-        ConfigurationSection menuConfig = plugin.getConfigManager().getMenuConfig().getConfigurationSection("items");
         String title = ChatUtils.colorize(plugin.getConfigManager().getMenuConfig().getString("title", "&8Reward Menu"));
         int rows = plugin.getConfigManager().getMenuConfig().getInt("rows", 6);
-        Inventory inv = Bukkit.createInventory(null, rows * 9, title);
+        com.cuac_xd.zenrewards.inventories.MenuHolders.RewardsMenuHolder holder = new com.cuac_xd.zenrewards.inventories.MenuHolders.RewardsMenuHolder();
+        Inventory inv = Bukkit.createInventory(holder, rows * 9, title);
+        holder.setInventory(inv);
 
-        FileConfiguration mainConfig = plugin.getConfigManager().getMainConfig();
-        String enabledText = ChatUtils.colorize(mainConfig.getString("menu-variables.status-enabled", "&aActivado"));
-        String disabledText = ChatUtils.colorize(mainConfig.getString("menu-variables.status-disabled", "&cDesactivado"));
+        populateInventory(player, inv);
+
+        player.openInventory(inv);
+        plugin.getConfigManager().playSound(player, "open");
+
+        startUpdateTask(player);
+    }
+
+    public void startUpdateTask(Player player) {
+        cancelUpdateTask(player);
+        BukkitTask task = new MenuUpdateTask(plugin, player).runTaskTimer(plugin, 20L, 20L);
+        updateTasks.put(player.getUniqueId(), task);
+    }
+
+    public void populateInventory(Player player, Inventory inv) {
+        ConfigurationSection menuConfig = plugin.getConfigManager().getMenuConfig().getConfigurationSection("items");
+        FileConfiguration messagesConfig = plugin.getConfigManager().getMessagesConfig();
+        String enabledText = ChatUtils.colorize(messagesConfig.getString("menu-variables.status-enabled", "&aActivated"));
+        String disabledText = ChatUtils.colorize(messagesConfig.getString("menu-variables.status-disabled", "&cDisabled"));
 
         if (plugin.getConfigManager().getMenuConfig().isSet("filler_item")) {
             ItemStack filler = new ItemBuilder(plugin.getConfigManager().getMenuConfig().getConfigurationSection("filler_item")).build();
@@ -61,16 +78,16 @@ public class MenuManager {
                     ConfigurationSection displaySection;
 
                     if (reward.getPermission() != null && !reward.getPermission().isEmpty() && !player.hasPermission(reward.getPermission())) {
-                        status = mainConfig.getString("reward-status.no_permission", "&cLocked");
+                        status = messagesConfig.getString("reward-status.no_permission", "&cLocked");
                         displaySection = itemSection.getConfigurationSection("no-permission-item");
                     } else if (plugin.getRewardManager().isOnCooldown(player, reward)) {
-                        status = mainConfig.getString("reward-status.cooldown", "&eCooldown");
+                        status = messagesConfig.getString("reward-status.cooldown", "&eCooldown");
                         displaySection = itemSection.getConfigurationSection("cooldown-item");
                     } else if (reward.getType().equalsIgnoreCase("UNIQUE") && plugin.getRewardManager().hasClaimedUnique(player, rewardId)) {
-                        status = mainConfig.getString("reward-status.claimed", "&aClaimed");
+                        status = messagesConfig.getString("reward-status.claimed", "&aClaimed");
                         displaySection = itemSection.getConfigurationSection("unique-claimed-item");
                     } else {
-                        status = mainConfig.getString("reward-status.available", "&aAvailable");
+                        status = messagesConfig.getString("reward-status.available", "&aAvailable");
                         displaySection = itemSection.getConfigurationSection("claimable-item");
                     }
 
@@ -116,13 +133,6 @@ public class MenuManager {
                 }
             }
         }
-
-        player.openInventory(inv);
-        plugin.getConfigManager().playSound(player, "open");
-
-        cancelUpdateTask(player);
-        BukkitTask task = new MenuUpdateTask(plugin, player).runTaskTimer(plugin, 20L, 20L);
-        updateTasks.put(player.getUniqueId(), task);
     }
 
     public void cancelUpdateTask(Player player) {

@@ -1,0 +1,55 @@
+# --- Referrals (Invites) Configuration ---
+
+# Referral code settings
+code:
+  length: 8                                           # Length of the generated code
+  characters: "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"  # Allowed characters for code generation
+
+# Rewards granted immediately when a player uses a referral code.
+# 'referred-rewards' -> Granted to the player who used the code (the invited one).
+# 'referrer-rewards' -> Granted to the player who owns the code (the referrer).
+referred-rewards:
+  commands:
+    - "eco give %player% 500"
+  messages:
+    - "%prefix%&aYou received &e500 Coins&a for entering a referrer!"
+
+referrer-rewards:
+  commands:
+    - "eco give %player% 1000"
+  messages:
+    - "%prefix%&aYour friend &e%referred%&a entered you as their referrer! You received &e1000 Coins&a."
+
+# Incremental milestones based on total successful invites.
+# You can define custom milestones for reaching specific total invites.
+milestones:
+  3: # Reached 3 invites
+    commands:
+      - "eco give %player% 5000"
+      - "crate give %player% common 2"
+    display:
+      name: "&e3 Invites Milestone"
+      lore:
+        - "&7Refer 3 players to unlock!"
+        - "&6+5000 Coins"
+        - "&e+2 Common Keys"
+  5: # Reached 5 invites
+    commands:
+      - "eco give %player% 10000"
+      - "crate give %player% rare 1"
+    display:
+      name: "&a5 Invites Milestone"
+      lore:
+        - "&7Refer 5 players to unlock!"
+        - "&6+10000 Coins"
+        - "&b+1 Rare Key"
+  10: # Reached 10 invites
+    commands:
+      - "eco give %player% 25000"
+      - "crate give %player% legendary 1"
+    display:
+      name: "&b10 Invites Master Milestone"
+      lore:
+        - "&7Refer 10 players to unlock!"
+        - "&6+25000 Coins"
+        - "&d+1 Legendary Key"
